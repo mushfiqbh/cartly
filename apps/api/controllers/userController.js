@@ -3,8 +3,8 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import validator from "validator";
 
-const createToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET);
+const createToken = (id, role) => {
+  return jwt.sign({ id, role }, process.env.JWT_SECRET);
 };
 
 // login user
@@ -22,8 +22,8 @@ const loginUser = async (req, res) => {
       return res.json({ success: false, message: "Password did not match" });
     }
 
-    const token = createToken(user._id);
-    res.json({ success: true, token });
+    const token = createToken(user._id, user.role);
+    res.json({ success: true, token, role: user.role });
   } catch (error) {
     res.json({ success: false, message: "Interal Server Error" });
   }
@@ -63,11 +63,24 @@ const registerUser = async (req, res) => {
     });
 
     const user = await newUser.save();
-    const token = createToken(user._id);
-    res.json({ success: true, token });
+    const token = createToken(user._id, user.role);
+    res.json({ success: true, token, role: user.role });
   } catch (error) {
     res.json({ success: false, message: "Error Occurred" });
   }
 };
 
-export { loginUser, registerUser };
+// get logged in user profile
+const getUserProfile = async (req, res) => {
+  try {
+    const user = await userModel.findById(req.body.userId).select("-password");
+    if (!user) {
+      return res.json({ success: false, message: "User not found" });
+    }
+    res.json({ success: true, data: user });
+  } catch (error) {
+    res.json({ success: false, message: "Error Occurred" });
+  }
+};
+
+export { loginUser, registerUser, getUserProfile };

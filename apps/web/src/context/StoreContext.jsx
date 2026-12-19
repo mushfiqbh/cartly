@@ -3,13 +3,31 @@ import axios from "axios";
 
 export const StoreContext = createContext(null);
 
+const DEFAULT_SETTINGS = {
+  hero_title: "Order Your Favorite Food",
+  hero_subtitle:
+    "From handcrafted burgers to fresh sushi — discover local restaurants, track your order live, and get it delivered hot to your door.",
+  explore_title: "Explore Our Menu",
+  footer_slogan:
+    "Your favorite meals, delivered fast. Order from local restaurants and enjoy fresh food at your doorstep.",
+  footer_address: "123 Food Street, Dhaka, Bangladesh",
+  footer_email: "contact@cartly.com",
+  footer_phone: "+880 1737 542444",
+  social_facebook: "https://facebook.com",
+  social_twitter: "https://twitter.com",
+  social_linkedin: "https://linkedin.com",
+};
+
 const StoreContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
   const [token, setToken] = useState("");
-  const [foodList, setFoodList] = useState([]);
+  const [user, setUser] = useState(null);
+  const [productList, setProductList] = useState([]);
+  const [categoryList, setCategoryList] = useState([]);
   const [cartAmount, setCartAmount] = useState(0);
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const url = import.meta.env.VITE_SERVER_URL;
-  
+
   const addToCart = async (itemId) => {
     if (!cartItems[itemId]) {
       setCartItems((prev) => ({
@@ -37,10 +55,31 @@ const StoreContextProvider = (props) => {
     }
   };
 
-  const fetchFoodList = async () => {
-    const response = await axios.get(url + "/api/foods");
-    setFoodList(response.data.data);
+  const fetchProductList = async () => {
+    const response = await axios.get(url + "/api/products");
+    setProductList(response.data.data);
   };
+
+  const fetchCategoryList = async () => {
+    const response = await axios.get(url + "/api/categories");
+    setCategoryList(response.data.data);
+  };
+
+  const fetchSettings = async () => {
+    try {
+      const response = await axios.get(url + "/api/settings");
+      if (response.data.success) {
+        setSettings({ ...DEFAULT_SETTINGS, ...response.data.data });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getImageUrl = (image) =>
+    image && image.startsWith("http")
+      ? image
+      : `${url}/images/${image}`;
 
   const loadCartData = async (token) => {
     const response = await axios.get(url + "/api/carts", {
@@ -49,24 +88,45 @@ const StoreContextProvider = (props) => {
     setCartItems(response.data.cartData);
   };
 
-  useEffect(() => {
-    const loadData = async () => {
-      if (localStorage.getItem("token")) {
-        setToken(localStorage.getItem("token"));
-        await loadCartData(localStorage.getItem("token"));
-      }
-      await fetchFoodList();
-    };
+  const fetchUserProfile = async (token) => {
+    const response = await axios.get(url + "/api/users/profile", {
+      headers: { token },
+    });
+    if (response.data.success) {
+      setUser(response.data.data);
+    } else {
+      localStorage.removeItem("token");
+      setToken("");
+      setUser(null);
+    }
+  };
 
-    loadData();
+  useEffect(() => {
+    const storedToken = localStorage.getItem("token");
+    if (storedToken) {
+      setToken(storedToken);
+    }
+    fetchProductList();
+    fetchCategoryList();
+    fetchSettings();
   }, []);
+
+  useEffect(() => {
+    if (token) {
+      fetchUserProfile(token);
+      loadCartData(token);
+    } else {
+      setUser(null);
+      setCartItems({});
+    }
+  }, [token]);
 
   useEffect(() => {
     const getTotalCartAmount = () => {
       let totalAmount = 0;
       for (const item in cartItems) {
         if (cartItems[item] > 0) {
-          let itemInfo = foodList.find((product) => product._id === item);
+          let itemInfo = productList.find((product) => product._id === item);
           totalAmount += itemInfo?.price * cartItems[item];
         }
       }
@@ -74,20 +134,29 @@ const StoreContextProvider = (props) => {
     };
 
     setCartAmount(getTotalCartAmount());
-  }, [cartItems, foodList]);
+  }, [cartItems, productList]);
 
   const contextValue = {
     url,
     token,
     setToken,
-    foodList,
-    setFoodList,
+    user,
+    setUser,
+    productList,
+    setProductList,
+    categoryList,
+    setCategoryList,
+    fetchCategoryList,
     cartItems,
     setCartItems,
     addToCart,
     removeFromCart,
     cartAmount,
     setCartAmount,
+    settings,
+    setSettings,
+    fetchSettings,
+    getImageUrl,
   };
 
   return (

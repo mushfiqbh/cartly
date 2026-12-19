@@ -1,11 +1,13 @@
+import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
-import foodRouter from "./routes/foodRoute.js";
+import productRouter from "./routes/productRoute.js";
+import categoryRouter from "./routes/categoryRoute.js";
 import userRouter from "./routes/userRoute.js";
 import cartRouter from "./routes/cartRoute.js";
-import "dotenv/config";
 import orderRouter from "./routes/orderRoute.js";
+import settingRouter from "./routes/settingRoute.js";
 
 // app config
 const app = express();
@@ -22,10 +24,12 @@ mongoose.connect(process.env.DATABASE_URI).then(() => {
 
 // api endpoint
 app.use("/images", express.static("uploads"));
-app.use("/api/foods", foodRouter);
+app.use("/api/products", productRouter);
+app.use("/api/categories", categoryRouter);
 app.use("/api/users", userRouter);
 app.use("/api/carts", cartRouter);
 app.use("/api/orders", orderRouter);
+app.use("/api/settings", settingRouter);
 
 app.get("/", (req, res) => {
   res.send("Hello World!");

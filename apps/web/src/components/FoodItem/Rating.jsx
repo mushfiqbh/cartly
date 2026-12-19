@@ -8,16 +8,16 @@ const Rating = (props) => {
   const stars = Array.from({ length: 5 }, (_, index) => {
     if (full) {
       full--;
-      return <FaStar key={index} />;
+      return <FaStar key={index} className="h-3.5 w-3.5" />;
     } else if (half) {
       half--;
-      return <FaRegStarHalfStroke key={index} />;
+      return <FaRegStarHalfStroke key={index} className="h-3.5 w-3.5" />;
     } else {
-      return <FaRegStar key={index} />;
+      return <FaRegStar key={index} className="h-3.5 w-3.5" />;
     }
   });
 
-  return <div>{stars}</div>;
+  return <div className="flex shrink-0 items-center gap-0.5 text-brand-500">{stars}</div>;
 };
 
 export default Rating;

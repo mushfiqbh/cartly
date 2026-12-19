@@ -1,10 +1,10 @@
 import React, { useContext, useState } from "react";
-import "./PlaceOrder.css";
 import { StoreContext } from "../../context/StoreContext";
 import axios from "axios";
 
 const PlaceOrder = () => {
-  const { foodList, cartItems, cartAmount, token, url } = useContext(StoreContext);
+  const { productList, cartItems, cartAmount, token, url } =
+    useContext(StoreContext);
 
   const [data, setData] = useState({
     firstName: "",
@@ -19,50 +19,88 @@ const PlaceOrder = () => {
   });
 
   const handleChange = (event) => {
-    const name = event.target.name;
-    const value = event.target.value;
+    const { name, value } = event.target;
 
-    setData((data) => ({
-      ...data,
+    setData((prev) => ({
+      ...prev,
       [name]: value,
     }));
   };
 
-  // Place Order
   const handleSubmit = async (event) => {
     event.preventDefault();
-    let orderItems = [];
-    foodList.map((item) => {
+
+    const orderItems = [];
+
+    productList.forEach((item) => {
       if (cartItems[item._id] > 0) {
-        let itemInfo = item;
-        itemInfo["quantity"] = cartItems[item._id];
-        orderItems.push(itemInfo);
+        orderItems.push({
+          ...item,
+          quantity: cartItems[item._id],
+        });
       }
     });
 
-    let orderData = {
+    const orderData = {
       address: data,
       items: orderItems,
       amount: cartAmount + 2,
     };
 
-    let response = await axios.post(url + "/api/orders/place", orderData, {
-      headers: { token },
-    });
-    if (response.data.success) {
-      const { session_url } = response.data;
-      window.location.replace(session_url);
-    } else {
-      alert("Error Occurred");
+    try {
+      const response = await axios.post(
+        url + "/api/orders/place",
+        orderData,
+        {
+          headers: { token },
+        }
+      );
+
+      if (response.data.success) {
+        const { session_url } = response.data;
+        window.location.replace(session_url);
+      } else {
+        alert("Error Occurred");
+      }
+    } catch (error) {
+      console.error("Order submission failed:", error);
+      alert("Failed to place order. Please try again.");
     }
   };
 
+  const inputClass =
+    "w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
+
+  const fields = [
+    { name: "email", placeholder: "Email Address", type: "email" },
+    { name: "street", placeholder: "Street", type: "text" },
+    { name: "city", placeholder: "City", type: "text" },
+    { name: "state", placeholder: "State", type: "text" },
+    { name: "zipcode", placeholder: "Zip Code", type: "text" },
+    { name: "country", placeholder: "Country", type: "text" },
+    { name: "phone", placeholder: "Phone", type: "tel" },
+  ];
+
   return (
-    <form className="place-order" onSubmit={handleSubmit}>
-      <div className="place-order-left">
-        <p className="title">Delevery Info</p>
-        <div className="multi-fields">
+    <form
+      onSubmit={handleSubmit}
+      className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16"
+    >
+      {/* Delivery Information */}
+      <div className="flex flex-col gap-5">
+        <div className="mb-2">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+            Delivery Information
+          </h1>
+          <p className="mt-1 text-sm text-gray-500">
+            Enter your details to complete your order.
+          </p>
+        </div>
+
+        {/* First and Last Name */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <input
+            className={inputClass}
             onChange={handleChange}
             type="text"
             placeholder="First Name"
@@ -70,7 +108,9 @@ const PlaceOrder = () => {
             value={data.firstName}
             required
           />
+
           <input
+            className={inputClass}
             onChange={handleChange}
             type="text"
             placeholder="Last Name"
@@ -79,91 +119,69 @@ const PlaceOrder = () => {
             required
           />
         </div>
-        <input
-          onChange={handleChange}
-          type="text"
-          placeholder="Email Address"
-          name="email"
-          value={data.email}
-          required
-        />
-        <input
-          onChange={handleChange}
-          type="text"
-          placeholder="Street"
-          name="street"
-          value={data.street}
-          required
-        />
-        <div className="multi-fields">
-          <input
-            onChange={handleChange}
-            type="text"
-            placeholder="City"
-            name="city"
-            value={data.city}
-            required
-          />
-          <input
-            onChange={handleChange}
-            type="text"
-            placeholder="State"
-            name="state"
-            value={data.state}
-            required
-          />
+
+        {/* Other Fields */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {fields.map((field) => (
+            <input
+              key={field.name}
+              className={`${inputClass} ${
+                ["email", "street", "phone"].includes(field.name)
+                  ? "sm:col-span-2"
+                  : ""
+              }`}
+              onChange={handleChange}
+              type={field.type}
+              placeholder={field.placeholder}
+              name={field.name}
+              value={data[field.name]}
+              required
+            />
+          ))}
         </div>
-        <div className="multi-fields">
-          <input
-            onChange={handleChange}
-            type="text"
-            placeholder="Zip Code"
-            name="zipcode"
-            value={data.zipcode}
-            required
-          />
-          <input
-            onChange={handleChange}
-            type="text"
-            placeholder="Country"
-            name="country"
-            value={data.country}
-            required
-          />
-        </div>
-        <input
-          onChange={handleChange}
-          type="text"
-          placeholder="Phone"
-          name="phone"
-          value={data.phone}
-          required
-        />
       </div>
 
-      <div className="place-order-right">
-        <div className="cart-total">
-          <h2>Cart Total</h2>
+      {/* Order Summary */}
+      <div className="h-fit rounded-xl border border-gray-200 bg-white p-6 shadow-sm lg:sticky lg:top-8">
+        <h2 className="mb-6 text-xl font-bold text-gray-900">
+          Cart Total
+        </h2>
 
-          <div>
-            <div className="cart-total-details">
-              <p>Subtotal</p>
-              <p>${cartAmount}</p>
-            </div>
-            <hr />
-            <div className="cart-total-details">
-              <p>Delivery Fee</p>
-              <p>${cartAmount ? 2 : 0}</p>
-            </div>
-            <hr />
-            <div className="cart-total-details">
-              <p>Total</p>
-              <p>${cartAmount ? cartAmount + 2 : 0}</p>
-            </div>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between text-sm text-gray-600">
+            <p>Subtotal</p>
+            <p className="font-medium text-gray-900">
+              ${cartAmount}
+            </p>
           </div>
 
-          <button type="submit">PROCEED TO PAYMENT</button>
+          <div className="flex items-center justify-between text-sm text-gray-600">
+            <p>Delivery Fee</p>
+            <p className="font-medium text-gray-900">
+              ${cartAmount ? 2 : 0}
+            </p>
+          </div>
+
+          <div className="border-t border-gray-200 pt-4">
+            <div className="flex items-center justify-between">
+              <p className="font-semibold text-gray-900">Total</p>
+              <p className="text-xl font-bold text-brand-600">
+                ${cartAmount ? cartAmount + 2 : 0}
+              </p>
+            </div>
+          </div>
         </div>
+
+        <button
+          type="submit"
+          className="mt-7 w-full rounded-lg bg-brand-500 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 active:scale-[0.98]"
+        >
+          PROCEED TO PAYMENT
+        </button>
+
+        <p className="mt-4 text-center text-xs text-gray-400">
+          Your order will be processed securely.
+        </p>
       </div>
     </form>
   );

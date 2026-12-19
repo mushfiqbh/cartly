@@ -1,7 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { StoreContext } from "../../context/StoreContext";
-import "./Verify.css";
 import axios from "axios";
 
 const Verify = () => {
@@ -29,8 +28,8 @@ const Verify = () => {
   });
 
   return (
-    <div className="verify">
-      <div className="spinner"></div>
+    <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="h-16 w-16 animate-spin rounded-full border-[5px] border-neutral-200 border-t-brand-500" />
     </div>
   );
 };
