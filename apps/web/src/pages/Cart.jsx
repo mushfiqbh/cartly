@@ -1,6 +1,6 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../context/StoreContext";
 
 const gridCols =
   "grid grid-cols-[auto_1fr_auto_auto_auto_auto] items-center gap-x-4 gap-y-3 sm:gap-x-6";

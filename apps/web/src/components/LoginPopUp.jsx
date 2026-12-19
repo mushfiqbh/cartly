@@ -1,8 +1,7 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { assets } from "../../assets/assets";
-import { StoreContext } from "../../context/StoreContext";
+import { StoreContext } from "../context/StoreContext";
 
 const inputClass =
   "w-full rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100";
@@ -69,7 +68,7 @@ const LoginPopUp = ({ setShowLogin }) => {
             className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 transition hover:bg-neutral-200"
             aria-label="Close"
           >
-            <img src={assets.cross_icon} alt="" className="h-3.5 w-3.5" />
+            <img src="/cross_icon.png" alt="" className="h-3.5 w-3.5" />
           </button>
         </div>
 

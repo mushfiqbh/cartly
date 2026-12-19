@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { assets } from "../../../assets/assets";
 import { StoreContext } from "../../../context/StoreContext";
 
 const Orders = () => {
@@ -49,9 +48,9 @@ const Orders = () => {
             className="grid grid-cols-1 gap-4 rounded-2xl border border-neutral-200 bg-white p-5 text-sm text-neutral-600 shadow-sm sm:grid-cols-[auto_1fr_auto_auto_auto] sm:items-start sm:gap-6"
           >
             <img
-              src={assets.parcel_icon}
-              alt=""
-              className="h-12 w-12 rounded-xl bg-brand-50 object-contain p-2"
+              src="/parcel_icon.png"
+                alt=""
+                className="h-12 w-12 rounded-xl bg-brand-50 object-contain p-2"
             />
 
             <div className="min-w-0">

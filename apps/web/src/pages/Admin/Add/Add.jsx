@@ -1,6 +1,5 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import axios from "axios";
-import { assets } from "../../../assets/assets";
 import { StoreContext } from "../../../context/StoreContext";
 import { toast } from "react-toastify";
 
@@ -68,7 +67,7 @@ const Add = () => {
             className="inline-block cursor-pointer rounded-xl border-2 border-dashed border-neutral-300 p-3 transition hover:border-brand-400"
           >
             <img
-              src={image ? URL.createObjectURL(image) : assets.upload_area}
+              src={image ? URL.createObjectURL(image) : "/upload_area.png"}
               alt="Upload"
               className="h-32 w-32 rounded-lg object-cover"
             />

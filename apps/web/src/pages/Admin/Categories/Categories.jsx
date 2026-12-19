@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { StoreContext } from "../../../context/StoreContext";
-import { assets } from "../../../assets/assets";
 
 const inputClass =
   "w-full rounded-lg border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
@@ -95,8 +94,8 @@ const Categories = () => {
                     ? getImageUrl(
                         categoryList.find((c) => c._id === editingId).image
                       )
-                    : assets.upload_area
-                  : assets.upload_area
+                    : "/upload_area.png"
+                  : "/upload_area.png"
               }
               alt="Category"
               className="h-24 w-24 rounded-lg object-cover"

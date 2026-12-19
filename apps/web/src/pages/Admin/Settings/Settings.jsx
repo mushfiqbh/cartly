@@ -12,15 +12,50 @@ const textareaClass = `${inputClass} min-h-[90px] resize-y`;
 
 const SECTIONS = [
   {
+    title: "Announcement Bar",
+    fields: [
+      { key: "announcement_text", label: "Announcement Text", type: "text" },
+      { key: "announcement_link", label: "Link Label", type: "text" },
+    ],
+  },
+  {
     title: "Hero Section",
     fields: [
+      { key: "hero_eyebrow", label: "Eyebrow Label", type: "text" },
       { key: "hero_title", label: "Title", type: "text" },
       { key: "hero_subtitle", label: "Subtitle", type: "textarea" },
+      { key: "hero_cta_primary", label: "Primary Button", type: "text" },
+      { key: "hero_cta_secondary", label: "Secondary Button", type: "text" },
     ],
   },
   {
     title: "Explore Section",
-    fields: [{ key: "explore_title", label: "Title", type: "text" }],
+    fields: [
+      { key: "explore_title", label: "Title", type: "text" },
+      { key: "explore_subtitle", label: "Subtitle", type: "text" },
+    ],
+  },
+  {
+    title: "Products Section",
+    fields: [
+      { key: "products_title", label: "Title", type: "text" },
+      { key: "products_subtitle", label: "Subtitle", type: "text" },
+    ],
+  },
+  {
+    title: "Promotional Banner",
+    fields: [
+      { key: "promo_headline", label: "Headline", type: "text" },
+      { key: "promo_text", label: "Text", type: "textarea" },
+      { key: "promo_cta", label: "Button Label", type: "text" },
+    ],
+  },
+  {
+    title: "Newsletter",
+    fields: [
+      { key: "newsletter_title", label: "Title", type: "text" },
+      { key: "newsletter_text", label: "Text", type: "textarea" },
+    ],
   },
   {
     title: "Footer",

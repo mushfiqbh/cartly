@@ -1,31 +1,38 @@
-import React, { useState } from "react";
-import Navbar from "./components/Navbar/Navbar";
+import { useState } from "react";
+import Navbar from "./components/Navbar";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Home from "./pages/Home/Home";
-import Cart from "./pages/Cart/Cart";
-import PLaceOrder from "./pages/PlaceOrder/PlaceOrder";
-import Footer from "./components/Footer/Footer";
-import LoginPopUp from "./components/LoginPopUp/LoginPopUp";
-import Verify from "./pages/Verify/Verify";
-import MyOrders from "./pages/MyOrders/MyOrders";
-import Profile from "./pages/Profile/Profile";
+import Home from "./pages/Home/Index";
+import Cart from "./pages/Cart";
+import PLaceOrder from "./pages/PlaceOrder";
+import Footer from "./components/Footer";
+import LoginPopUp from "./components/LoginPopUp";
+import MyOrders from "./pages/MyOrders";
+import Profile from "./pages/Profile";
 import AdminLayout from "./pages/Admin/AdminLayout";
 import Add from "./pages/Admin/Add/Add";
 import List from "./pages/Admin/List/List";
 import Orders from "./pages/Admin/Orders/Orders";
 import Categories from "./pages/Admin/Categories/Categories";
 import Settings from "./pages/Admin/Settings/Settings";
-import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import ProtectedRoute from "./components/ProtectedRoute";
+import CartDrawer from "./components/CartDrawer";
+import AnnouncementBar from "./components/AnnouncementBar";
 
 const App = () => {
   const [showLogin, setShowLogin] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <>
       {showLogin ? <LoginPopUp setShowLogin={setShowLogin} /> : <></>}
-      <Navbar setShowLogin={setShowLogin} />
+      <AnnouncementBar />
+      <Navbar
+        setShowLogin={setShowLogin}
+        mobileOpen={mobileOpen}
+        setMobileOpen={setMobileOpen}
+      />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
@@ -37,7 +44,6 @@ const App = () => {
             </ProtectedRoute>
           }
         />
-        <Route path="/verify" element={<Verify />} />
         <Route
           path="/myorders"
           element={
@@ -71,6 +77,7 @@ const App = () => {
         </Route>
       </Routes>
       <Footer />
+      <CartDrawer />
       <ToastContainer position="bottom-right" autoClose={3000} theme="colored" />
     </>
   );

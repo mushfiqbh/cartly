@@ -1,6 +1,4 @@
-import React from "react";
 import { NavLink } from "react-router-dom";
-import { assets } from "../../assets/assets";
 
 const Sidebar = () => {
   const linkClass = ({ isActive }) =>
@@ -17,23 +15,23 @@ const Sidebar = () => {
       </p>
       <nav className="flex flex-col gap-1">
         <NavLink to="/admin/add" className={linkClass}>
-          <img src={assets.add_icon} alt="" className="h-5 w-5" />
+          <img src="/add_icon.png" alt="" className="h-5 w-5" />
           <span className="hidden md:inline">Add Items</span>
         </NavLink>
         <NavLink to="/admin/list" className={linkClass}>
-          <img src={assets.order_icon} alt="" className="h-5 w-5" />
+          <img src="/order_icon.png" alt="" className="h-5 w-5" />
           <span className="hidden md:inline">List Items</span>
         </NavLink>
         <NavLink to="/admin/categories" className={linkClass}>
-          <img src={assets.order_icon} alt="" className="h-5 w-5" />
+          <img src="/order_icon.png" alt="" className="h-5 w-5" />
           <span className="hidden md:inline">Categories</span>
         </NavLink>
         <NavLink to="/admin/settings" className={linkClass}>
-          <img src={assets.profile_icon} alt="" className="h-5 w-5" />
+          <img src="/profile_icon.png" alt="" className="h-5 w-5" />
           <span className="hidden md:inline">Settings</span>
         </NavLink>
         <NavLink to="/admin/orders" className={linkClass}>
-          <img src={assets.order_icon} alt="" className="h-5 w-5" />
+          <img src="/order_icon.png" alt="" className="h-5 w-5" />
           <span className="hidden md:inline">Orders</span>
         </NavLink>
       </nav>

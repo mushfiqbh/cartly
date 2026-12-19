@@ -42,22 +42,6 @@ This repository uses pnpm workspaces and Turborepo to manage the applications in
    ```
 
    Run the web app's lint script across the workspace with `pnpm lint`.
-### Usage
-
-1. Visit `https://food-app-frontend-g7qw.onrender.com` in your browser.
-2. Create an account or login if you have an existing account.
-3. Browse restaurants and menus.
-4. Add items to your cart and place your order.
-5. Track your order status.
-
-### Admin Panel
-
-A basic admin panel is included to manage restaurants, menus, and orders. The access and functionalities of the admin panel will need further implementation based on your requirements.
-
-1. Visit `https://food-app-admin-wzfx.onrender.com` in your browser.
-2. Add new product with uploading image
-3. view product list
-4. View Orders from customers in orders tab
 
 ### Contribution
 

@@ -4,12 +4,28 @@ import axios from "axios";
 export const StoreContext = createContext(null);
 
 const DEFAULT_SETTINGS = {
-  hero_title: "Order Your Favorite Food",
+  hero_title: "Good things. Great finds. Every day.",
   hero_subtitle:
-    "From handcrafted burgers to fresh sushi — discover local restaurants, track your order live, and get it delivered hot to your door.",
-  explore_title: "Explore Our Menu",
+    "Discover everyday essentials, exciting new finds, and products worth coming back for.",
+  hero_eyebrow: "THE EVERYDAY EDIT",
+  hero_cta_primary: "Explore Collection",
+  hero_cta_secondary: "Shop New Arrivals",
+  announcement_text:
+    "Free delivery on orders over $50 — use code CARTLY50 at checkout",
+  announcement_link: "Shop now",
+  explore_title: "Explore Your Favorites",
+  explore_subtitle: "Find exactly what you're looking for.",
+  products_title: "Popular Right Now",
+  products_subtitle: "Products everyone is talking about.",
+  promo_headline: "Everyday essentials, better prices.",
+  promo_text:
+    "Handpicked products at honest prices, refreshed every week.",
+  promo_cta: "Shop the Edit",
+  newsletter_title: "Good finds, straight to your inbox.",
+  newsletter_text:
+    "Get updates on new arrivals, exclusive offers, and products worth discovering.",
   footer_slogan:
-    "Your favorite meals, delivered fast. Order from local restaurants and enjoy fresh food at your doorstep.",
+    "Everyday essentials and exciting finds, delivered with care. CartlyPlus is your go-to destination for products worth coming back for.",
   footer_address: "123 Food Street, Dhaka, Bangladesh",
   footer_email: "contact@cartly.com",
   footer_phone: "+880 1737 542444",
@@ -26,6 +42,9 @@ const StoreContextProvider = (props) => {
   const [categoryList, setCategoryList] = useState([]);
   const [cartAmount, setCartAmount] = useState(0);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const url = import.meta.env.VITE_SERVER_URL;
 
   const addToCart = async (itemId) => {
@@ -80,6 +99,11 @@ const StoreContextProvider = (props) => {
     image && image.startsWith("http")
       ? image
       : `${url}/images/${image}`;
+
+  const subscribeNewsletter = async (email) => {
+    const response = await axios.post(url + "/api/newsletter", { email });
+    return response.data;
+  };
 
   const loadCartData = async (token) => {
     const response = await axios.get(url + "/api/carts", {
@@ -157,6 +181,13 @@ const StoreContextProvider = (props) => {
     setSettings,
     fetchSettings,
     getImageUrl,
+    cartDrawerOpen,
+    setCartDrawerOpen,
+    searchOpen,
+    setSearchOpen,
+    searchQuery,
+    setSearchQuery,
+    subscribeNewsletter,
   };
 
   return (
